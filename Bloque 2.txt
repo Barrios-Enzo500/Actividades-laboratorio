@@ -1,0 +1,389 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static Random rnd = new Random();
+
+    static void Main()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("Menu 2");
+            Console.WriteLine("1. Adivinar número");
+            Console.WriteLine("2. Divisores");
+            Console.WriteLine("3. Fibonacci");
+            Console.WriteLine("4. Calculadora");
+            Console.WriteLine("5. Factorial");
+            Console.WriteLine("6. Sistema de turnos");
+            Console.WriteLine("7. Cantidad de pares");
+            Console.WriteLine("8. Celsius a Fahrenheit");
+            Console.WriteLine("9. Número primo");
+            Console.WriteLine("10. Lista de nombres");
+            Console.WriteLine("11. Nombre repetido");
+            Console.WriteLine("12. Múltiplos de 7 terminados en 3");
+            Console.WriteLine("13. Productos hasta $1000");
+            Console.WriteLine("14. Formulario");
+            Console.WriteLine("15. Mostrar dígitos");
+            Console.WriteLine("16. Piedra, Papel o Tijera");
+            Console.WriteLine("17. Aleatorios mayores a 50");
+            Console.WriteLine("18. Notas");
+            Console.WriteLine("19. Abecedario inverso");
+            Console.WriteLine("0. Salir");
+
+            Console.Write("\nOpción: ");
+            opcion = int.Parse(Console.ReadLine());
+
+            Console.Clear();
+
+            switch (opcion)
+            {
+                case 1: AdivinarNumero(); break;
+                case 2: Divisores(); break;
+                case 3: Fibonacci(); break;
+                case 4: Calculadora(); break;
+                case 5: Factorial(); break;
+                case 6: SistemaTurnos(); break;
+                case 7: CantidadPares(); break;
+                case 8: ConvertidorTemperatura(); break;
+                case 9: NumeroPrimo(); break;
+                case 10: ListaNombres(); break;
+                case 11: NombreRepetido(); break;
+                case 12: Multiplos7Terminados3(); break;
+                case 13: Productos1000(); break;
+                case 14: Formulario(); break;
+                case 15: MostrarDigitos(); break;
+                case 16: PiedraPapelTijera(); break;
+                case 17: Aleatorios(); break;
+                case 18: Notas(); break;
+                case 19: AbecedarioInverso(); break;
+            }
+
+            if (opcion != 0)
+            {
+                Console.WriteLine("\nPresione una tecla...");
+                Console.ReadKey();
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void AdivinarNumero()
+    {
+        int secreto = rnd.Next(1, 11);
+        int num;
+
+        do
+        {
+            Console.Write("Adivine (1-10): ");
+            num = int.Parse(Console.ReadLine());
+
+            if (num < secreto)
+                Console.WriteLine("Más grande");
+            else if (num > secreto)
+                Console.WriteLine("Más chico");
+
+        } while (num != secreto);
+
+        Console.WriteLine("¡Correcto!");
+    }
+
+    static void Divisores()
+    {
+        Console.Write("Número: ");
+        int n = int.Parse(Console.ReadLine());
+
+        for (int i = 1; i <= n; i++)
+            if (n % i == 0)
+                Console.WriteLine(i);
+    }
+
+    static void Fibonacci()
+    {
+        int a = 0, b = 1;
+
+        for (int i = 1; i <= 20; i++)
+        {
+            Console.Write(a + " ");
+            int aux = a + b;
+            a = b;
+            b = aux;
+        }
+    }
+
+    static void Calculadora()
+    {
+        Console.WriteLine("1-Suma 2-Resta 3-Multiplicación 4-División");
+        int op = int.Parse(Console.ReadLine());
+
+        Console.Write("Primer número: ");
+        double a = double.Parse(Console.ReadLine());
+
+        Console.Write("Segundo número: ");
+        double b = double.Parse(Console.ReadLine());
+
+        switch (op)
+        {
+            case 1: Console.WriteLine(a + b); break;
+            case 2: Console.WriteLine(a - b); break;
+            case 3: Console.WriteLine(a * b); break;
+            case 4: Console.WriteLine(a / b); break;
+        }
+    }
+
+    static void Factorial()
+    {
+        Console.Write("Número: ");
+        int n = int.Parse(Console.ReadLine());
+
+        long fact = 1;
+
+        for (int i = 1; i <= n; i++)
+            fact *= i;
+
+        Console.WriteLine("Factorial = " + fact);
+    }
+
+    static void SistemaTurnos()
+    {
+        Queue<string> cola = new Queue<string>();
+
+        Console.Write("Cantidad de personas: ");
+        int cant = int.Parse(Console.ReadLine());
+
+        for (int i = 1; i <= cant; i++)
+        {
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+
+            cola.Enqueue($"{i} - {nombre}");
+        }
+
+        while (cola.Count > 0)
+            Console.WriteLine(cola.Dequeue());
+    }
+
+    static void CantidadPares()
+    {
+        int contador = 0;
+
+        for (int i = 1; i <= 100; i++)
+            if (i % 2 == 0)
+                contador++;
+
+        Console.WriteLine("Hay " + contador + " números pares.");
+    }
+
+    static void ConvertidorTemperatura()
+    {
+        string seguir = "s";
+
+        while (seguir.ToLower() == "s")
+        {
+            Console.Write("Celsius: ");
+            double c = double.Parse(Console.ReadLine());
+
+            double f = c * 9 / 5 + 32;
+
+            Console.WriteLine("Fahrenheit: " + f);
+
+            Console.Write("¿Continuar? (s/n): ");
+            seguir = Console.ReadLine();
+        }
+    }
+
+    static void NumeroPrimo()
+    {
+        Console.Write("Número: ");
+        int n = int.Parse(Console.ReadLine());
+
+        bool primo = true;
+
+        if (n < 2) primo = false;
+
+        for (int i = 2; i < n; i++)
+            if (n % i == 0)
+                primo = false;
+
+        Console.WriteLine(primo ? "Es primo" : "No es primo");
+    }
+
+    static void ListaNombres()
+    {
+        List<string> nombres = new List<string>();
+        string nombre;
+
+        do
+        {
+            Console.Write("Nombre (fin para terminar): ");
+            nombre = Console.ReadLine();
+
+            if (nombre.ToLower() != "fin")
+                nombres.Add(nombre);
+
+        } while (nombre.ToLower() != "fin");
+
+        foreach (string n in nombres)
+            Console.WriteLine("Hola " + n);
+    }
+
+    static void NombreRepetido()
+    {
+        List<string> nombres = new List<string>();
+
+        while (true)
+        {
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+
+            if (nombres.Contains(nombre))
+            {
+                Console.WriteLine("Ingresó " + nombres.Count + " nombres antes del repetido.");
+                break;
+            }
+
+            nombres.Add(nombre);
+        }
+    }
+
+    static void Multiplos7Terminados3()
+    {
+        for (int i = 100; i <= 200; i++)
+            if (i % 7 == 0 && i % 10 == 3)
+                Console.WriteLine(i);
+    }
+
+    static void Productos1000()
+    {
+        double total = 0;
+        int cantidad = 0;
+
+        while (total <= 1000)
+        {
+            Console.Write("Precio: ");
+            total += double.Parse(Console.ReadLine());
+            cantidad++;
+        }
+
+        Console.WriteLine("Productos cargados: " + cantidad);
+    }
+
+    static void Formulario()
+    {
+        Console.Write("Nombre: ");
+        string nombre = Console.ReadLine();
+
+        int edad;
+        while (!int.TryParse(Console.ReadLine(), out edad))
+        {
+            Console.Write("Edad inválida. Reingrese: ");
+        }
+
+        string mail;
+
+        do
+        {
+            Console.Write("Mail: ");
+            mail = Console.ReadLine();
+
+        } while (!mail.Contains("@"));
+
+        Console.WriteLine("Datos correctos.");
+    }
+
+    static void MostrarDigitos()
+    {
+        Console.Write("Número: ");
+        string numero = Console.ReadLine();
+
+        foreach (char c in numero)
+            Console.WriteLine(c);
+    }
+
+    static void PiedraPapelTijera()
+    {
+        int usuario = 0, pc = 0;
+
+        string[] opciones = { "Piedra", "Papel", "Tijera" };
+
+        for (int i = 1; i <= 3; i++)
+        {
+            Console.Write("0-Piedra 1-Papel 2-Tijera: ");
+            int jug = int.Parse(Console.ReadLine());
+
+            int comp = rnd.Next(0, 3);
+
+            Console.WriteLine("PC: " + opciones[comp]);
+
+            if ((jug == 0 && comp == 2) ||
+                (jug == 1 && comp == 0) ||
+                (jug == 2 && comp == 1))
+                usuario++;
+            else if (jug != comp)
+                pc++;
+        }
+
+        Console.WriteLine("Usuario: " + usuario);
+        Console.WriteLine("PC: " + pc);
+
+        if (usuario > pc)
+            Console.WriteLine("Ganaste");
+        else if (pc > usuario)
+            Console.WriteLine("Perdiste");
+        else
+            Console.WriteLine("Empate");
+    }
+
+    static void Aleatorios()
+    {
+        int contador = 0;
+
+        for (int i = 1; i <= 10; i++)
+        {
+            int num = rnd.Next(1, 101);
+
+            Console.WriteLine(num);
+
+            if (num > 50)
+                contador++;
+        }
+
+        Console.WriteLine("Mayores a 50: " + contador);
+    }
+
+    static void Notas()
+    {
+        string mejorAlumno = "";
+        double mejorNota = 0;
+        double suma = 0;
+
+        for (int i = 1; i <= 5; i++)
+        {
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+
+            Console.Write("Nota: ");
+            double nota = double.Parse(Console.ReadLine());
+
+            suma += nota;
+
+            if (nota > mejorNota)
+            {
+                mejorNota = nota;
+                mejorAlumno = nombre;
+            }
+        }
+
+        Console.WriteLine("Promedio: " + (suma / 5));
+        Console.WriteLine("Mejor alumno: " + mejorAlumno);
+    }
+
+    static void AbecedarioInverso()
+    {
+        for (char c = 'Z'; c >= 'A'; c--)
+            Console.Write(c + " ");
+    }
+}

@@ -1,0 +1,132 @@
+menús)
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("MENU PRINCIPAL");
+            Console.WriteLine("Bloque 1");
+            Console.WriteLine("Bloque 2");
+            Console.WriteLine("Bloque 3");
+            Console.WriteLine("Salir");
+            Console.Write("\nSeleccione una opción: ");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1:
+                    MenuBloque1();
+                    break;
+
+                case 2:
+                    MenuBloque2();
+                    break;
+
+                case 3:
+                    MenuBloque3();
+                    break;
+
+                case 0:
+                    Console.WriteLine("Programa finalizado.");
+                    break;
+
+                default:
+                    Console.WriteLine("Opción incorrecta.");
+                    Console.ReadKey();
+                    break;
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void MenuBloque1()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("Menu 1");
+            Console.WriteLine("1 - A");
+            Console.WriteLine("2 - B");
+            Console.WriteLine("...");
+            Console.WriteLine("18 - R");
+            Console.WriteLine("0 - Volver");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1: MultiplesDe3(); break;
+                case 2: Edad(); break;
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void MenuBloque2()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("Menu 3");
+            Console.WriteLine("1 - A");
+            Console.WriteLine("2 - B");
+            Console.WriteLine("...");
+            Console.WriteLine("19 - S");
+            Console.WriteLine("0 - Volver");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1: AdivinarNumero(); break;
+                case 2: Divisores(); break;
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void MenuBloque3()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("Menu 3");
+            Console.WriteLine("1 - A");
+            Console.WriteLine("2 - B");
+            Console.WriteLine("...");
+            Console.WriteLine("14 - N");
+            Console.WriteLine("0 - Volver");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            switch (opcion)
+            {
+                case 1: Votacion(); break;
+                case 2: ImparesAnteriores(); break;
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void MultiplesDe3() { }
+    static void Edad() { }
+
+    static void AdivinarNumero() { }
+    static void Divisores() { }
+ 
+    static void Votacion() { }
+    static void ImparesAnteriores() { }
+}

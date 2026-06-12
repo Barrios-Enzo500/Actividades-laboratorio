@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        int opcion;
+
+        do
+        {
+            Console.Clear();
+            Console.WriteLine("Menu 3");
+            Console.WriteLine("1. Votación");
+            Console.WriteLine("2. Impares anteriores");
+            Console.WriteLine("3. Contar letra");
+            Console.WriteLine("4. Cuenta bancaria");
+            Console.WriteLine("5. Divisibles por 2 o 5");
+            Console.WriteLine("6. Letras a números");
+            Console.WriteLine("7. Juego de adivinanza");
+            Console.WriteLine("8. Invertir palabras");
+            Console.WriteLine("9. Frecuencia de letras");
+            Console.WriteLine("10. Login");
+            Console.WriteLine("11. Rangos");
+            Console.WriteLine("12. IMC");
+            Console.WriteLine("13. Pirámide");
+            Console.WriteLine("14. Vocales reemplazadas");
+            Console.WriteLine("0. Salir");
+
+            Console.Write("\nOpción: ");
+            opcion = int.Parse(Console.ReadLine());
+
+            Console.Clear();
+
+            switch (opcion)
+            {
+                case 1: Votacion(); break;
+                case 2: ImparesAnteriores(); break;
+                case 3: ContarLetra(); break;
+                case 4: CuentaBancaria(); break;
+                case 5: Divisibles(); break;
+                case 6: LetrasANumeros(); break;
+                case 7: Adivinanza(); break;
+                case 8: InvertirPalabras(); break;
+                case 9: FrecuenciaLetras(); break;
+                case 10: Login(); break;
+                case 11: Rangos(); break;
+                case 12: IMC(); break;
+                case 13: Piramide(); break;
+                case 14: ReemplazarVocales(); break;
+            }
+
+            if (opcion != 0)
+            {
+                Console.WriteLine("\nPresione una tecla...");
+                Console.ReadKey();
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void Votacion()
+    {
+        int op1 = 0, op2 = 0, op3 = 0;
+        string voto;
+
+        do
+        {
+            Console.WriteLine("1. Pizza");
+            Console.WriteLine("2. Hamburguesa");
+            Console.WriteLine("3. Empanadas");
+            Console.Write("Voto (terminar para finalizar): ");
+
+            voto = Console.ReadLine().ToLower();
+
+            switch (voto)
+            {
+                case "1": op1++; break;
+                case "2": op2++; break;
+                case "3": op3++; break;
+            }
+
+        } while (voto != "terminar");
+
+        Console.WriteLine($"Pizza: {op1}");
+        Console.WriteLine($"Hamburguesa: {op2}");
+        Console.WriteLine($"Empanadas: {op3}");
+
+        int mayor = Math.Max(op1, Math.Max(op2, op3));
+
+        if (mayor == op1) Console.WriteLine("Ganó Pizza");
+        else if (mayor == op2) Console.WriteLine("Ganó Hamburguesa");
+        else Console.WriteLine("Ganaron Empanadas");
+    }
+
+    static void ImparesAnteriores()
+    {
+        Console.Write("Número: ");
+        int n = int.Parse(Console.ReadLine());
+
+        if (n < 1)
+        {
+            Console.WriteLine("No se puede.");
+            return;
+        }
+
+        for (int i = 1; i <= n; i++)
+            if (i % 2 != 0)
+                Console.WriteLine(i);
+    }
+
+    static void ContarLetra()
+    {
+        Console.Write("Palabra: ");
+        string palabra = Console.ReadLine().ToLower();
+
+        Console.Write("Letra: ");
+        char letra = char.Parse(Console.ReadLine().ToLower());
+
+        int contador = 0;
+
+        foreach (char c in palabra)
+            if (c == letra)
+                contador++;
+
+        Console.WriteLine("Aparece " + contador + " veces.");
+    }
+
+    static void CuentaBancaria()
+    {
+        double saldo = 1000;
+        int opcion;
+
+        do
+        {
+            Console.WriteLine($"\nSaldo: ${saldo}");
+            Console.WriteLine("1-Depositar");
+            Console.WriteLine("2-Retirar");
+            Console.WriteLine("0-Salir");
+
+            opcion = int.Parse(Console.ReadLine());
+
+            if (opcion == 1)
+            {
+                Console.Write("Monto: ");
+                saldo += double.Parse(Console.ReadLine());
+            }
+            else if (opcion == 2)
+            {
+                Console.Write("Monto: ");
+                double retiro = double.Parse(Console.ReadLine());
+
+                if (retiro <= saldo)
+                    saldo -= retiro;
+                else
+                    Console.WriteLine("Fondos insuficientes.");
+            }
+
+        } while (opcion != 0);
+    }
+
+    static void Divisibles()
+    {
+        int contador = 0;
+        int numero = 1;
+
+        while (contador < 50)
+        {
+            bool por2 = numero % 2 == 0;
+            bool por5 = numero % 5 == 0;
+
+            if (por2 ^ por5)
+            {
+                Console.WriteLine(numero);
+                contador++;
+            }
+
+            numero++;
+        }
+    }
+
+    static void LetrasANumeros()
+    {
+        Console.Write("Palabra: ");
+        string palabra = Console.ReadLine().ToUpper();
+
+        foreach (char c in palabra)
+        {
+            if (c >= 'A' && c <= 'Z')
+                Console.Write((c - 'A' + 1) + " ");
+        }
+    }
+
+    static void Adivinanza()
+    {
+        Random rnd = new Random();
+        int secreto = rnd.Next(1, 101);
+
+        int intentos = 0;
+        int numero;
+
+        do
+        {
+            Console.Write("Número: ");
+            numero = int.Parse(Console.ReadLine());
+
+            intentos++;
+
+            if (numero < secreto)
+                Console.WriteLine("Más grande");
+            else if (numero > secreto)
+                Console.WriteLine("Más chico");
+
+        } while (numero != secreto);
+
+        Console.WriteLine($"Acertaste en {intentos} intentos.");
+    }
+
+    static void InvertirPalabras()
+    {
+        Console.Write("Frase: ");
+        string frase = Console.ReadLine();
+
+        string[] palabras = frase.Split(' ');
+
+        foreach (string palabra in palabras)
+        {
+            char[] letras = palabra.ToCharArray();
+            Array.Reverse(letras);
+            Console.Write(new string(letras) + " ");
+        }
+    }
+
+    static void FrecuenciaLetras()
+    {
+        Console.Write("Palabra: ");
+        string palabra = Console.ReadLine().ToLower();
+
+        Dictionary<char, int> letras = new Dictionary<char, int>();
+
+        foreach (char c in palabra)
+        {
+            if (letras.ContainsKey(c))
+                letras[c]++;
+            else
+                letras[c] = 1;
+        }
+
+        foreach (var item in letras)
+            Console.WriteLine($"{item.Key}: {item.Value}");
+    }
+
+    static void Login()
+    {
+        string usuarioCorrecto = "admin";
+        string claveCorrecta = "1234";
+
+        for (int i = 1; i <= 3; i++)
+        {
+            Console.Write("Usuario: ");
+            string usuario = Console.ReadLine();
+
+            Console.Write("Contraseña: ");
+            string clave = Console.ReadLine();
+
+            if (usuario == usuarioCorrecto &&
+                clave == claveCorrecta)
+            {
+                Console.WriteLine("Bienvenido.");
+                return;
+            }
+        }
+
+        Console.WriteLine("Acceso denegado.");
+    }
+
+    static void Rangos()
+    {
+        Console.Write("Número: ");
+        int n = int.Parse(Console.ReadLine());
+
+        if (n >= 0 && n <= 25)
+            Console.WriteLine("0-25");
+        else if (n <= 50)
+            Console.WriteLine("26-50");
+        else if (n <= 75)
+            Console.WriteLine("51-75");
+        else if (n <= 100)
+            Console.WriteLine("76-100");
+        else
+            Console.WriteLine("Fuera de rango");
+    }
+
+    static void IMC()
+    {
+        Console.Write("Peso (kg): ");
+        double peso = double.Parse(Console.ReadLine());
+
+        Console.Write("Altura (m): ");
+        double altura = double.Parse(Console.ReadLine());
+
+        double imc = peso / (altura * altura);
+
+        Console.WriteLine("IMC: " + imc.ToString("F2"));
+
+        if (imc < 18.5)
+            Console.WriteLine("Bajo peso");
+        else if (imc < 25)
+            Console.WriteLine("Normal");
+        else if (imc < 30)
+            Console.WriteLine("Sobrepeso");
+        else
+            Console.WriteLine("Obesidad");
+    }
+
+    static void Piramide()
+    {
+        Console.Write("Palabra: ");
+        string palabra = Console.ReadLine();
+
+        for (int i = 1; i <= palabra.Length; i++)
+            Console.WriteLine(palabra.Substring(0, i));
+    }
+
+    static void ReemplazarVocales()
+    {
+        string frase;
+
+        do
+        {
+            Console.Write("Frase: ");
+            frase = Console.ReadLine();
+
+            if (frase == "agusfortnite2008")
+                break;
+
+            string vocales = "aeiou";
+
+            foreach (char vocal in vocales)
+            {
+                string resultado = frase;
+
+                foreach (char v in vocales)
+                    resultado = resultado.Replace(v, vocal);
+
+                Console.WriteLine(resultado);
+            }
+
+            Console.WriteLine();
+
+        } while (true);
+    }
+}
