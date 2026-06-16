@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese el primer número: ");
+            int num1 = int.Parse(Console.ReadLine());
+
+            Console.Write("Ingrese el segundo número: ");
+            int num2 = int.Parse(Console.ReadLine());
+
+            int resultado;
+
+            checked
+            {
+                resultado = num1 + num2;
+            }
+
+            Console.WriteLine("Resultado: " + resultado);
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Error: debe ingresar números enteros válidos.");
+        }
+        catch (OverflowException)
+        {
+            Console.WriteLine("Error: la suma supera el límite permitido para un entero.");
+        }
+    }
+}

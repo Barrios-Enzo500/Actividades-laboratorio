@@ -1,0 +1,40 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese una contraseña: ");
+            string contraseña = Console.ReadLine();
+
+            if (contraseña.Length < 8)
+            {
+                throw new ArgumentException("La contraseña debe tener al menos 8 caracteres.");
+            }
+
+            bool tieneNumero = false;
+
+            foreach (char c in contraseña)
+            {
+                if (char.IsDigit(c))
+                {
+                    tieneNumero = true;
+                    break;
+                }
+            }
+
+            if (!tieneNumero)
+            {
+                throw new ArgumentException("La contraseña debe contener al menos un número.");
+            }
+
+            Console.WriteLine("Contraseña válida.");
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+}

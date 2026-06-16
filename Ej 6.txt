@@ -1,0 +1,28 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese una palabra: ");
+            string palabra = Console.ReadLine();
+
+            Console.Write("Ingrese una posición: ");
+            int posicion = int.Parse(Console.ReadLine());
+
+            char caracter = palabra[posicion];
+
+            Console.WriteLine("El carácter en la posición " + posicion + " es: " + caracter);
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Error: debe ingresar un número válido.");
+        }
+        catch (IndexOutOfRangeException)
+        {
+            Console.WriteLine("Error: la posición ingresada está fuera del rango de la palabra.");
+        }
+    }
+}

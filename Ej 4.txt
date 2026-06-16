@@ -1,0 +1,23 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese una palabra: ");
+            string palabra = Console.ReadLine();
+
+            char primera = palabra[0];
+            char ultima = palabra[palabra.Length - 1];
+
+            Console.WriteLine("Primera letra: " + primera);
+            Console.WriteLine("Última letra: " + ultima);
+        }
+        catch
+        {
+            Console.WriteLine("Error: no ingresó una palabra válida.");
+        }
+    }
+}

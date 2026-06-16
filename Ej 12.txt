@@ -1,0 +1,20 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            string texto = null;
+
+            int longitud = texto.Length;
+
+            Console.WriteLine("Longitud: " + longitud);
+        }
+        catch (NullReferenceException)
+        {
+            Console.WriteLine("Error: se intentó acceder a una variable que no contiene ningún valor.");
+        }
+    }
+}

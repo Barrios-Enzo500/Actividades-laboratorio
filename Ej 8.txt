@@ -1,0 +1,28 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese números separados por comas: ");
+            string entrada = Console.ReadLine();
+
+            string[] numeros = entrada.Split(',');
+
+            int suma = 0;
+
+            foreach (string numero in numeros)
+            {
+                suma += int.Parse(numero);
+            }
+
+            Console.WriteLine("La suma total es: " + suma);
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Error: ingrese solo números separados por comas.");
+        }
+    }
+}

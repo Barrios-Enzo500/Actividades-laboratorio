@@ -1,0 +1,31 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        try
+        {
+            Console.Write("Ingrese una edad: ");
+            int edad = int.Parse(Console.ReadLine());
+
+            if (edad < 1 || edad > 120)
+            {
+                throw new ArgumentOutOfRangeException(
+                    "edad",
+                    "La edad debe estar entre 1 y 120."
+                );
+            }
+
+            Console.WriteLine("Edad válida: " + edad);
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Error: debe ingresar un número válido.");
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+}
